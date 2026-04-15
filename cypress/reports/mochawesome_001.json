@@ -1,0 +1,155 @@
+{
+  "stats": {
+    "suites": 1,
+    "tests": 3,
+    "passes": 0,
+    "pending": 0,
+    "failures": 3,
+    "start": "2026-04-15T07:46:51.624Z",
+    "end": "2026-04-15T07:46:52.877Z",
+    "duration": 1253,
+    "testsRegistered": 3,
+    "passPercent": 0,
+    "pendingPercent": 0,
+    "other": 0,
+    "hasOther": false,
+    "skipped": 0,
+    "hasSkipped": false
+  },
+  "results": [
+    {
+      "uuid": "f54cc065-a5ff-414d-9845-be1ef07a9615",
+      "title": "",
+      "fullFile": "cypress\\e2e\\bugs.cy.js",
+      "file": "cypress\\e2e\\bugs.cy.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "f9c23a1e-58bc-4618-9b6f-512699fe9537",
+          "title": "Bug Tests - API Validation Issues",
+          "fullFile": "",
+          "file": "",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "BUG: Negative price still creates booking",
+              "fullTitle": "Bug Tests - API Validation Issues BUG: Negative price still creates booking",
+              "timedOut": null,
+              "duration": 505,
+              "state": "failed",
+              "speed": null,
+              "pass": false,
+              "fail": true,
+              "pending": false,
+              "context": null,
+              "code": "cy.request({\n  method: 'POST',\n  url: '/booking',\n  failOnStatusCode: false,\n  body: {\n    firstname: 'Bug',\n    lastname: 'Test',\n    totalprice: -100,\n    depositpaid: true,\n    bookingdates: {\n      checkin: '2024-01-01',\n      checkout: '2024-01-05'\n    }\n  }\n}).then(res => {\n  const id = res.body.bookingid;\n  console.log('Booking ID:', id);\n  cy.log(`Booking ID: ${id}`);\n  expect(id).to.exist;\n  bookingIds.push(id);\n  cy.request(`/booking/${id}`).then(getRes => {\n    expect(getRes.status).to.eq(200);\n  });\n  expect(res.status).to.eq(400);\n});",
+              "err": {
+                "message": "AssertionError: expected 200 to equal 400",
+                "estack": "AssertionError: expected 200 to equal 400\n    at Context.eval (webpack://zadatak/./cypress/e2e/bugs.cy.js:37:28)\n    at getRet (https://restful-booker.herokuapp.com/__cypress/runner/cypress_runner.js:122798:20)\n    at tryCatcher (https://restful-booker.herokuapp.com/__cypress/runner/cypress_runner.js:1777:23)\n    at Promise.attempt.Promise.try (https://restful-booker.herokuapp.com/__cypress/runner/cypress_runner.js:4285:29)\n    at Context.thenFn (https://restful-booker.herokuapp.com/__cypress/runner/cypress_runner.js:122809:66)\n    at Context.then (https://restful-booker.herokuapp.com/__cypress/runner/cypress_runner.js:123060:21)",
+                "diff": "- 200\n+ 400\n"
+              },
+              "uuid": "11b795a4-9526-4c11-802e-7d9c7b06687c",
+              "parentUUID": "f9c23a1e-58bc-4618-9b6f-512699fe9537",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "BUG: Invalid date range accepted",
+              "fullTitle": "Bug Tests - API Validation Issues BUG: Invalid date range accepted",
+              "timedOut": null,
+              "duration": 285,
+              "state": "failed",
+              "speed": null,
+              "pass": false,
+              "fail": true,
+              "pending": false,
+              "context": null,
+              "code": "cy.request({\n  method: 'POST',\n  url: '/booking',\n  failOnStatusCode: false,\n  body: {\n    firstname: 'Bug',\n    lastname: 'Test',\n    totalprice: 100,\n    depositpaid: true,\n    bookingdates: {\n      checkin: '2024-02-10',\n      checkout: '2024-01-01'\n    }\n  }\n}).then(res => {\n  const id = res.body.bookingid;\n  console.log('Booking ID:', id);\n  cy.log(`Booking ID: ${id}`);\n  expect(id).to.exist;\n  bookingIds.push(id);\n  cy.request(`/booking/${id}`).then(getRes => {\n    expect(getRes.status).to.eq(200);\n  });\n  expect(res.status).to.eq(400);\n});",
+              "err": {
+                "message": "AssertionError: expected 200 to equal 400",
+                "estack": "AssertionError: expected 200 to equal 400\n    at Context.eval (webpack://zadatak/./cypress/e2e/bugs.cy.js:71:28)\n    at getRet (https://restful-booker.herokuapp.com/__cypress/runner/cypress_runner.js:122798:20)\n    at tryCatcher (https://restful-booker.herokuapp.com/__cypress/runner/cypress_runner.js:1777:23)\n    at Promise.attempt.Promise.try (https://restful-booker.herokuapp.com/__cypress/runner/cypress_runner.js:4285:29)\n    at Context.thenFn (https://restful-booker.herokuapp.com/__cypress/runner/cypress_runner.js:122809:66)\n    at Context.then (https://restful-booker.herokuapp.com/__cypress/runner/cypress_runner.js:123060:21)",
+                "diff": "- 200\n+ 400\n"
+              },
+              "uuid": "0ec34ceb-9e2d-4991-9f7b-0d8b660b5f12",
+              "parentUUID": "f9c23a1e-58bc-4618-9b6f-512699fe9537",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "BUG: Missing required fields still creates booking",
+              "fullTitle": "Bug Tests - API Validation Issues BUG: Missing required fields still creates booking",
+              "timedOut": null,
+              "duration": 280,
+              "state": "failed",
+              "speed": null,
+              "pass": false,
+              "fail": true,
+              "pending": false,
+              "context": null,
+              "code": "cy.request({\n  method: 'POST',\n  url: '/booking',\n  failOnStatusCode: false,\n  body: {\n    totalprice: 100\n  }\n}).then(res => {\n  console.log('FULL RESPONSE:', res.body);\n  const id = res.body.bookingid;\n  if (id) {\n    console.log('Booking ID:', id);\n    cy.log(`Booking ID: ${id}`);\n    bookingIds.push(id);\n    cy.request(`/booking/${id}`).then(getRes => {\n      expect(getRes.status).to.eq(200);\n    });\n  } else {\n    console.log('No booking ID returned');\n  }\n  expect(res.status).to.eq(400);\n});",
+              "err": {
+                "message": "AssertionError: expected 500 to equal 400",
+                "estack": "AssertionError: expected 500 to equal 400\n    at Context.eval (webpack://zadatak/./cypress/e2e/bugs.cy.js:102:28)\n    at getRet (https://restful-booker.herokuapp.com/__cypress/runner/cypress_runner.js:122798:20)\n    at tryCatcher (https://restful-booker.herokuapp.com/__cypress/runner/cypress_runner.js:1777:23)\n    at Promise.attempt.Promise.try (https://restful-booker.herokuapp.com/__cypress/runner/cypress_runner.js:4285:29)\n    at Context.thenFn (https://restful-booker.herokuapp.com/__cypress/runner/cypress_runner.js:122809:66)\n    at Context.then (https://restful-booker.herokuapp.com/__cypress/runner/cypress_runner.js:123060:21)",
+                "diff": "- 500\n+ 400\n"
+              },
+              "uuid": "9ac9782a-824f-4a53-8908-577e8894cb0b",
+              "parentUUID": "f9c23a1e-58bc-4618-9b6f-512699fe9537",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [],
+          "failures": [
+            "11b795a4-9526-4c11-802e-7d9c7b06687c",
+            "0ec34ceb-9e2d-4991-9f7b-0d8b660b5f12",
+            "9ac9782a-824f-4a53-8908-577e8894cb0b"
+          ],
+          "pending": [],
+          "skipped": [],
+          "duration": 1070,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 2000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 2000
+    }
+  ],
+  "meta": {
+    "mocha": {
+      "version": "7.2.0"
+    },
+    "mochawesome": {
+      "options": {
+        "quiet": false,
+        "reportFilename": "mochawesome",
+        "saveHtml": true,
+        "saveJson": true,
+        "consoleReporter": "spec",
+        "useInlineDiffs": false,
+        "code": true
+      },
+      "version": "7.1.4"
+    },
+    "marge": {
+      "options": {
+        "reportDir": "cypress/reports",
+        "overwrite": false,
+        "html": true,
+        "json": true
+      },
+      "version": "6.3.2"
+    }
+  }
+}
